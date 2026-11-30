@@ -1,0 +1,28 @@
+SAFETY PROCEDURES
+
+Purpose:
+This document describes the safety response used by the predictive maintenance system when machine degradation becomes significant.
+
+General principle:
+Machine-condition predictions should be monitored continuously. A single unusual prediction should not automatically result in an emergency action because sensor measurements and model predictions can fluctuate.
+
+Warning condition:
+When predicted RUL enters the warning range, the system should generate a maintenance alert and recommend inspection.
+
+Critical condition:
+When predicted RUL reaches the critical range, the system should increase monitoring and evaluate whether the critical condition persists.
+
+Persistent critical condition:
+The current safety engine uses a persistence requirement of three consecutive critical observations.
+
+If three consecutive observations are classified as critical:
+1. The condition is considered persistent.
+2. The safety engine generates an EMERGENCY_SHUTDOWN action.
+3. The event should be recorded.
+4. Maintenance personnel should be notified for inspection.
+
+Software limitation:
+The emergency shutdown action in this project is simulated. The current system does not send a physical electrical shutdown signal because no hardware controller or actuator is connected.
+
+Safety priority:
+Safety rules are deterministic and should not be overridden by an AI-generated response.

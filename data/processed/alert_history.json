@@ -1,0 +1,92 @@
+[
+    {
+        "unit_id": 1,
+        "cycle": 192,
+        "predicted_rul": 4.86,
+        "risk_level": "CRITICAL",
+        "critical_streak": 16,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 1 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 4.86 cycles."
+    },
+    {
+        "unit_id": 2,
+        "cycle": 287,
+        "predicted_rul": 0.62,
+        "risk_level": "CRITICAL",
+        "critical_streak": 18,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 2 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 0.62 cycles."
+    },
+    {
+        "unit_id": 3,
+        "cycle": 179,
+        "predicted_rul": 0.5,
+        "risk_level": "CRITICAL",
+        "critical_streak": 20,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 3 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 0.50 cycles."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 170,
+        "predicted_rul": 33.79,
+        "risk_level": "WARNING",
+        "critical_streak": 0,
+        "safety_action": "MAINTENANCE_ALERT",
+        "alert_type": "WARNING",
+        "message": "Machine 1 has entered WARNING condition. Predicted RUL is 33.79 cycles. Maintenance inspection is recommended."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 185,
+        "predicted_rul": 15.0,
+        "risk_level": "CRITICAL",
+        "critical_streak": 1,
+        "safety_action": "CRITICAL_MONITORING",
+        "alert_type": "CRITICAL",
+        "message": "Machine 1 has entered CRITICAL condition. Predicted RUL is 15.00 cycles. Immediate maintenance inspection is recommended."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 192,
+        "predicted_rul": 4.86,
+        "risk_level": "CRITICAL",
+        "critical_streak": 16,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 1 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 4.86 cycles."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 192,
+        "predicted_rul": 4.86,
+        "risk_level": "CRITICAL",
+        "critical_streak": 16,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 1 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 4.86 cycles."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 192,
+        "predicted_rul": 4.86,
+        "risk_level": "CRITICAL",
+        "critical_streak": 16,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 1 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 4.86 cycles."
+    },
+    {
+        "unit_id": 1,
+        "cycle": 192,
+        "predicted_rul": 4.86,
+        "risk_level": "CRITICAL",
+        "critical_streak": 16,
+        "safety_action": "EMERGENCY_SHUTDOWN",
+        "alert_type": "EMERGENCY",
+        "message": "Machine 1 has reached a persistent critical condition requiring EMERGENCY_SHUTDOWN. Predicted RUL is 4.86 cycles."
+    }
+]

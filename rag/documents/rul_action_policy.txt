@@ -1,0 +1,38 @@
+RUL ACTION POLICY
+
+Purpose:
+This document defines the software-level action policy used by the predictive maintenance system.
+
+Remaining Useful Life (RUL):
+RUL represents the estimated number of operating cycles remaining before the machine reaches the end-of-life condition represented in the dataset.
+
+Risk categories:
+
+NORMAL:
+Predicted RUL is greater than 50 cycles.
+
+Recommended action:
+Continue normal operation and continue monitoring the machine.
+
+WARNING:
+Predicted RUL is between 21 and 50 cycles.
+
+Recommended action:
+Generate a maintenance alert and schedule inspection or maintenance.
+
+CRITICAL:
+Predicted RUL is 20 cycles or less.
+
+Recommended action:
+Treat the machine condition as potentially dangerous and begin critical-condition monitoring.
+
+Persistent critical condition:
+If the predicted RUL remains at or below 20 cycles for at least three consecutive observations, the safety engine classifies the condition as persistent critical.
+
+Recommended safety action:
+Emergency shutdown is triggered at the software decision level.
+
+Important limitation:
+The current project does not control a physical machine because no hardware actuator is connected. Emergency shutdown is therefore represented as a software-level safety action or simulated shutdown command.
+
+The safety engine has priority over an AI-generated maintenance recommendation when a critical safety condition is detected.

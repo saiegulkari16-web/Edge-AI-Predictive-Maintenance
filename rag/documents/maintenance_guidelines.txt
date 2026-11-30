@@ -1,0 +1,56 @@
+MAINTENANCE GUIDELINES
+
+Purpose:
+This document defines the general maintenance response used by the project's AI system.
+
+NORMAL CONDITION:
+
+Condition:
+Predicted RUL is above 50 cycles.
+
+System response:
+Continue monitoring the machine.
+
+Maintenance response:
+No immediate intervention is required based only on the RUL prediction. Continue collecting machine-condition data.
+
+WARNING CONDITION:
+
+Condition:
+Predicted RUL is between 21 and 50 cycles.
+
+System response:
+Generate a maintenance alert.
+
+Maintenance response:
+Review machine-condition trends and plan an inspection or maintenance activity.
+
+The maintenance team should investigate the machine before the condition reaches the critical range.
+
+CRITICAL CONDITION:
+
+Condition:
+Predicted RUL is 20 cycles or less.
+
+System response:
+Increase monitoring and evaluate whether the condition persists.
+
+Maintenance response:
+Prepare for immediate inspection and follow the applicable safety procedure.
+
+PERSISTENT CRITICAL CONDITION:
+
+Condition:
+Predicted RUL remains at or below 20 cycles for three consecutive observations.
+
+System response:
+The safety engine generates an EMERGENCY_SHUTDOWN action.
+
+Maintenance response:
+Treat the event as a high-priority maintenance and safety event.
+
+Important limitation:
+The project does not currently connect to a physical machine or actuator. Therefore, the emergency shutdown is a software-level simulated action.
+
+AI recommendation:
+The agentic AI may retrieve this maintenance information and use it as evidence when generating a recommendation. The agent must not override deterministic safety rules.

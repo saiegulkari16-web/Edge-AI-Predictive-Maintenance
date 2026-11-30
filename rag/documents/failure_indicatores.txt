@@ -1,0 +1,59 @@
+FAILURE INDICATORS
+
+Purpose:
+This document describes indicators used by the predictive maintenance system to identify degradation.
+
+The project uses the NASA C-MAPSS FD001 dataset.
+
+The dataset contains engine operating information, operational settings, sensor measurements, engine identifiers, operating cycles, and calculated Remaining Useful Life (RUL).
+
+Sensor analysis performed during the project identified several sensors with stronger relationships with RUL.
+
+The sensors with the strongest observed correlations with RUL were:
+
+sensor_11
+sensor_4
+sensor_12
+sensor_7
+sensor_15
+sensor_21
+sensor_20
+sensor_2
+sensor_17
+sensor_3
+
+Observed correlation values from the project analysis:
+
+sensor_11: -0.696228
+sensor_4: -0.678948
+sensor_12: 0.671983
+sensor_7: 0.657223
+sensor_15: -0.642667
+sensor_21: 0.635662
+sensor_20: 0.629428
+sensor_2: -0.606484
+sensor_17: -0.606154
+sensor_3: -0.584520
+
+The signs of the correlations indicate whether a sensor tends to increase or decrease as RUL changes. Correlation does not by itself prove causation.
+
+Feature engineering:
+Rolling mean and rolling standard deviation features were generated from sensor measurements.
+
+Important model features identified by the Random Forest model included:
+
+sensor_4_rolling_mean
+sensor_11_rolling_mean
+sensor_9_rolling_mean
+sensor_21_rolling_mean
+sensor_14_rolling_mean
+sensor_7_rolling_mean
+sensor_15_rolling_mean
+sensor_8_rolling_mean
+sensor_12_rolling_mean
+sensor_2_rolling_mean
+
+These features are used as evidence for machine-condition prediction.
+
+Important limitation:
+The C-MAPSS dataset is a simulated turbofan-engine degradation dataset. Sensor behavior should not automatically be interpreted as a direct physical diagnosis for a real industrial machine without domain validation.
