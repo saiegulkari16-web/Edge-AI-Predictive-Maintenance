@@ -42,56 +42,86 @@ Key Features
 
 ## System Architecture
 
+
+## System Architecture
+
+### 1. Edge AI and Safety Decision Pipeline
+
 ```mermaid
-flowchart TD
+flowchart LR
+    A["NASA C-MAPSS FD001<br/>Sensor Data"]
 
-    A["Sensor Data<br/>NASA C-MAPSS FD001"]
-
-    subgraph EDGE["Edge Processing & ML Pipeline"]
+    subgraph EDGE["Edge Processing and ML"]
+        direction TB
         B["Data Ingestion"]
         C["Data Validation"]
         D["Preprocessing"]
         E["Feature Extraction"]
         F["Data Reduction"]
-        G["Random Forest Model"]
+        G["Random Forest"]
         H["RUL Prediction"]
+
+        B --> C --> D --> E --> F --> G --> H
     end
 
     subgraph SAFETY["Deterministic Safety Layer"]
+        direction TB
         I["Safety Decision Engine"]
-        J["Risk State &<br/>Maintenance Recommendation"]
-    end
+        J["Risk State"]
+        K["Maintenance Recommendation"]
 
-    subgraph RAG["Knowledge & Explanation Layer"]
-        K["Maintenance Knowledge Documents"]
-        L["Knowledge Ingestion"]
-        M["Knowledge Base"]
-        N["Keyword-Based Retrieval"]
-        O["Local LLM<br/>Ollama"]
-        P["Maintenance Explanation"]
+        I --> J --> K
     end
 
     subgraph APP["Application Layer"]
-        Q["FastAPI Backend"]
-        R["Streamlit Dashboard"]
-        S["Notification Engine"]
-        T["Email Notifications"]
+        direction TB
+        L["FastAPI Backend"]
+        M["Streamlit Dashboard"]
+        N["Notification Engine"]
+        O["Email Notification"]
+
+        L --> M
+        L --> N --> O
     end
 
-    A --> B --> C --> D --> E --> F
-    F --> G --> H --> I --> J
-
-    K --> L --> M --> N
-    J --> O
-    N --> O
-    O --> P
-
-    J --> Q
-    P --> Q
-
-    Q --> R
-    Q --> S --> T
+    A --> B
+    H --> I
+    K --> L
 ```
+
+
+### 2. RAG-Based Maintenance Explanation
+
+```mermaid
+flowchart LR
+    subgraph KNOWLEDGE["Maintenance Knowledge"]
+        direction TB
+        A["Maintenance Documents"]
+        B["Knowledge Ingestion"]
+        C["Knowledge Base"]
+        D["Keyword-Based Retrieval"]
+
+        A --> B --> C --> D
+    end
+
+    E["Risk State and<br/>Maintenance Recommendation"]
+
+    subgraph LLM["Local Explanation Layer"]
+        direction TB
+        F["Ollama Local LLM"]
+        G["Maintenance Explanation"]
+
+        F --> G
+    end
+
+    H["FastAPI Backend"]
+    I["Streamlit Dashboard"]
+
+    D --> F
+    E --> F
+    G --> H --> I
+```
+
 
 
 ## Architecture Layers
