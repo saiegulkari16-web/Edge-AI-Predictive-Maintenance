@@ -44,23 +44,55 @@ Key Features
 
 ```mermaid
 flowchart TD
-    A[Sensor Data / NASA C-MAPSS FD001] --> B[Data Validation & Preprocessing]
-    B --> C[Feature Engineering]
-    C --> D[ML Model: Random Forest / Gradient Boosting]
-    D --> E[RUL Prediction]
-    E --> F[Deterministic Safety Decision Engine]
-    F --> G[Risk State & Recommended Action]
 
-    H[Maintenance Knowledge Base] --> I[Keyword-Based Retrieval]
-    G --> I
-    I --> J[Local LLM: Ollama / Llama 3.2 3B]
-    J --> K[Explanation & Maintenance Decision Support]
+    A["Sensor Data<br/>NASA C-MAPSS FD001"]
 
-    G --> L[FastAPI Backend]
-    K --> L
-    L --> M[Streamlit Dashboard]
-    L --> N[Email Notifications]
+    subgraph EDGE["Edge Processing & ML Pipeline"]
+        B["Data Ingestion"]
+        C["Data Validation"]
+        D["Preprocessing"]
+        E["Feature Extraction"]
+        F["Data Reduction"]
+        G["Random Forest Model"]
+        H["RUL Prediction"]
+    end
+
+    subgraph SAFETY["Deterministic Safety Layer"]
+        I["Safety Decision Engine"]
+        J["Risk State &<br/>Maintenance Recommendation"]
+    end
+
+    subgraph RAG["Knowledge & Explanation Layer"]
+        K["Maintenance Knowledge Documents"]
+        L["Knowledge Ingestion"]
+        M["Knowledge Base"]
+        N["Keyword-Based Retrieval"]
+        O["Local LLM<br/>Ollama"]
+        P["Maintenance Explanation"]
+    end
+
+    subgraph APP["Application Layer"]
+        Q["FastAPI Backend"]
+        R["Streamlit Dashboard"]
+        S["Notification Engine"]
+        T["Email Notifications"]
+    end
+
+    A --> B --> C --> D --> E --> F
+    F --> G --> H --> I --> J
+
+    K --> L --> M --> N
+    J --> O
+    N --> O
+    O --> P
+
+    J --> Q
+    P --> Q
+
+    Q --> R
+    Q --> S --> T
 ```
+
 
 ## Architecture Layers
 
@@ -453,5 +485,14 @@ dataset and the open-source libraries and tools used in this prototype.
 - “Remaining Useful Life (RUL) Prediction Methods for Machine Health 
    Estimation and Fault Diagnosis: A Comprehensive Review of Latest 
    Techniques and Future Prospects,” Engineering Reports, 2026. DOI: 
-   10.1002/eng2.70699. 
+   10.1002/eng2.70699.
+
+
+## Project Team
+Bachelor of Technology --- Electronics Engineering
+G H Raisoni College of Engineering, Nagpur
+
+Project guide: Dr. Dinesh Padole
+
+Team members: Saie Gulkari, Apurva Patle, Kashish Bhanarkar, Tanushri Naukarkar.
 
